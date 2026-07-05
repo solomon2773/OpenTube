@@ -1,0 +1,8 @@
+{
+  "schema": 2, "id": "1t4", "name": "1T4", "aliases": ["DF91", "1F3"],
+  "base": "b7g", "type": "pentode",
+  "draft": true,
+  "meta": { "verified": false,
+    "notes": "DRAFT - good first issue: fill 6AR basing from datasheet. Battery DH pentode: 1.4 V / 50 mA filament (filament IS the cathode) - exercises the tester's low-voltage heater range and DH handling. Handle with care: filament is extremely fragile.",
+    "contributor": "solomon2773" }
+}

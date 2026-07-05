@@ -1,8 +1,17 @@
 {
-  "schema": 2, "id": "el509", "name": "EL509 / EL519", "aliases": ["6KG6"],
-  "base": "magnoval", "type": "beam-tetrode",
+  "schema": 2,
+  "id": "el509",
+  "name": "EL509 / EL519",
+  "aliases": [
+    "6KG6"
+  ],
+  "base": "magnoval",
+  "type": "beam-tetrode",
   "draft": true,
-  "meta": { "verified": false,
-    "notes": "DRAFT - good first issue: fill pinout, heater current, and test recipe from datasheet. Classic EL509/EL519 has the anode on the top cap (use pin value \"TC\"); EL509S/II moved it to the base - separate entries needed. PL509/PL519 (40 V heater) are out of the heater envelope.",
-    "contributor": "solomon2773" }
+  "meta": {
+    "verified": false,
+    "notes": "DRAFT - good first issue: fill JEDEC 9RJ pinout (base pins for g1/g2/g3/k/heater) from the datasheet. Verified so far (Svetlana EL519 sheet): 9-pin Magnoval base, ANODE ON TOP CAP (pin value \"TC\"), heater 6.3 V / 2.5 A, gm 18 mA/V, rp 8k. EL519 = EL509 with tougher screen; both = 6KG6A. PL509/PL519 (40 V / 300 mA series heater) are out of the heater envelope. EL509S/II moved the anode to the base (octal!) - needs separate entries.",
+    "contributor": "solomon2773",
+    "datasheet": "https://frank.pocnet.net/sheets/164/e/EL509.pdf"
+  }
 }

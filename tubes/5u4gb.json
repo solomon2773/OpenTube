@@ -1,0 +1,20 @@
+{
+  "schema": 2, "id": "5u4gb", "name": "5U4GB", "aliases": ["5U4G", "5Z3-octal"],
+  "base": "octal", "type": "rectifier",
+  "heater": { "i_nom_a": 3.0, "soak_s": 45, "dh": true, "wiring": { "5": { "h+": [2], "h-": [8] } } },
+  "sections": [
+    { "name": "P1", "pins": { "anode": 4 } },
+    { "name": "P2", "pins": { "anode": 6 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "staticPoint", "va": 30,
+      "nominal": { "ia_ma": 125 }, "good_pct": 60, "i_max_ma": 300 },
+    { "step": "sweep", "x": { "va": [0, 60, 4] }, "i_max_ma": 300 },
+    { "step": "balance", "max_dev_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "Standard octal FW-rectifier basing: filament 2/8, plates 4/6; directly heated - filament is cathode. Nominal derived from ~50 V drop at 275 mA - approximate.",
+    "contributor": "solomon2773" }
+}

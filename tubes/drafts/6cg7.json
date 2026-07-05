@@ -1,0 +1,8 @@
+{
+  "schema": 2, "id": "6cg7", "name": "6CG7 / 6FQ7", "aliases": ["6FQ7"],
+  "base": "noval", "type": "dual-triode",
+  "draft": true,
+  "meta": { "verified": false,
+    "notes": "DRAFT - good first issue: fill 9LP pinout from datasheet (pin 9 is an internal shield; triode sections are NOT on the 12AX7 9A layout). Electrically a noval 6SN7: 250 V / -8 V / 9 mA, gm 2.6, mu 20, heater 6.3 V / 0.6 A.",
+    "contributor": "solomon2773" }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 2, "id": "6sn7", "name": "6SN7GT", "aliases": ["6SN7GTA", "6SN7GTB", "6N8S", "CV1988"],
+  "base": "octal", "type": "dual-triode",
+  "heater": { "i_nom_a": 0.6, "soak_s": 60, "wiring": { "6.3": { "h+": [7], "h-": [8] } } },
+  "sections": [
+    { "name": "A", "pins": { "grid": 1, "anode": 2, "cathode": 3 } },
+    { "name": "B", "pins": { "grid": 4, "anode": 5, "cathode": 6 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 20 },
+    { "step": "gridLeakage", "max_ua": 1 },
+    { "step": "staticPoint", "va": 250, "vg": -8,
+      "nominal": { "ia_ma": 9, "gm_ma_v": 2.6, "mu": 20 }, "good_pct": 70, "i_max_ma": 30 },
+    { "step": "gmDelta", "va": 250, "vg": -8, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 300, 15] }, "series": { "vg": [0, -16, -2] }, "i_max_ma": 30 },
+    { "step": "balance", "max_dev_pct": 15 }
+  ],
+  "meta": { "verified": false,
+    "source": "JJ datasheet: 250 V / -8 V / 9 mA / gm 2.6 / mu 20; all 8 pins used, g-a-k = 1-2-3 and 4-5-6, heater 7/8",
+    "datasheet": "https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/6sn7/6SN7.pdf",
+    "contributor": "solomon2773" }
+}

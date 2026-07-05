@@ -1,0 +1,21 @@
+{
+  "schema": 2, "id": "45", "name": "Type 45", "aliases": ["245", "345"],
+  "base": "ux4", "type": "triode",
+  "heater": { "i_nom_a": 1.5, "soak_s": 90, "dh": true, "wiring": { "2.5": { "h+": [1], "h-": [4] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 2, "grid": 3 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "gridLeakage", "max_ua": 5 },
+    { "step": "staticPoint", "va": 275, "vg": -56,
+      "nominal": { "ia_ma": 36, "gm_ma_v": 2.1, "mu": 3.5 }, "good_pct": 70, "i_max_ma": 100 },
+    { "step": "gmDelta", "va": 275, "vg": -56, "delta_vg": 2 },
+    { "step": "sweep", "x": { "va": [0, 300, 15] }, "series": { "vg": [0, -80, -8] }, "i_max_ma": 100 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "Standard UX4 DHT basing (thick filament pins 1/4, plate 2, grid 3 - same as 2A3); RCA point 275 V / -56 V / 36 mA",
+    "contributor": "solomon2773" }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 2, "id": "6ak5", "name": "6AK5", "aliases": ["EF95", "5654", "6J1P", "403A"],
+  "base": "b7g", "type": "pentode",
+  "heater": { "i_nom_a": 0.175, "soak_s": 45, "wiring": { "6.3": { "h+": [3], "h-": [4] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 5, "grid": 1, "grid2": 6, "cathode": 7 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 20 },
+    { "step": "gridLeakage", "max_ua": 1 },
+    { "step": "staticPoint", "va": 180, "vg": -2, "vg2": 120,
+      "nominal": { "ia_ma": 7.7, "gm_ma_v": 5.1 }, "good_pct": 65, "i_max_ma": 25 },
+    { "step": "gmDelta", "va": 180, "vg": -2, "vg2": 120, "delta_vg": 0.5 },
+    { "step": "sweep", "x": { "va": [0, 180, 10] }, "series": { "vg": [0, -4, -0.5] },
+      "fixed": { "vg2": 120 }, "i_max_ma": 25 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "7BD basing from memory - VERIFY PINOUT against datasheet before first hardware run (g3+shield on pin 2, internally tied to k, left unrouted). Sylvania point: 180 V / Vg2 120 / -2 V -> 7.7 mA, gm 5.1. Va max 180.",
+    "contributor": "solomon2773" }
+}

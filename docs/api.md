@@ -6,7 +6,7 @@ Served by the instrument (and byte-identical from `mock/server.mjs`). Everything
 
 | Method + path | Returns |
 |---|---|
-| `GET /api/tubes` | Summary list: `{id, name, aliases, base, type, draft, verified}` |
+| `GET /api/tubes` | Summary list: `{id, name, aliases, base, type, draft, verified, datasheet, heater:{v[], i_a, dh}}` |
 | `GET /api/tubes/:id` | Full tube definition (schema v2 document) |
 | `GET /api/bases` | The socket/base registry + hardware envelope |
 | `GET /api/device` | `{device, fw, schema, state}` |

@@ -1,0 +1,24 @@
+{
+  "schema": 2, "id": "6sl7", "name": "6SL7GT", "aliases": ["6N9S", "CV1985"],
+  "base": "octal", "type": "dual-triode",
+  "heater": { "i_nom_a": 0.3, "soak_s": 60, "wiring": { "6.3": { "h+": [7], "h-": [8] } } },
+  "sections": [
+    { "name": "A", "pins": { "grid": 1, "anode": 2, "cathode": 3 } },
+    { "name": "B", "pins": { "grid": 4, "anode": 5, "cathode": 6 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 20 },
+    { "step": "gridLeakage", "max_ua": 1 },
+    { "step": "staticPoint", "va": 250, "vg": -2,
+      "nominal": { "ia_ma": 2.3, "gm_ma_v": 1.6, "mu": 70 }, "good_pct": 70, "i_max_ma": 15 },
+    { "step": "gmDelta", "va": 250, "vg": -2, "delta_vg": 0.5 },
+    { "step": "sweep", "x": { "va": [0, 300, 15] }, "series": { "vg": [0, -4, -0.5] }, "i_max_ma": 15 },
+    { "step": "balance", "max_dev_pct": 15 }
+  ],
+  "meta": { "verified": false,
+    "source": "Same 8BD basing as 6SN7; GE datasheet operating point",
+    "datasheet": "https://frank.pocnet.net/sheets/093/6/6SL7GT.pdf",
+    "contributor": "solomon2773" }
+}

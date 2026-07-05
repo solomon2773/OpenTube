@@ -1,0 +1,25 @@
+{
+  "schema": 2, "id": "6v6gt", "name": "6V6GT", "aliases": ["6V6", "6P6S"],
+  "base": "octal", "type": "beam-tetrode",
+  "heater": { "i_nom_a": 0.45, "soak_s": 60, "wiring": { "6.3": { "h+": [2], "h-": [7] } } },
+  "sections": [
+    { "name": "A",
+      "pins": { "anode": 3, "grid": 5, "grid2": 4, "grid3": 1, "cathode": 8 },
+      "rail_overrides": { "grid3": "cathode" } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 30 },
+    { "step": "gridLeakage", "max_ua": 3 },
+    { "step": "staticPoint", "va": 250, "vg": -12.5, "vg2": 250,
+      "nominal": { "ia_ma": 45, "gm_ma_v": 4.1 }, "good_pct": 70, "i_max_ma": 120 },
+    { "step": "gmDelta", "va": 250, "vg": -12.5, "vg2": 250, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 300, 15] }, "series": { "vg": [0, -25, -2.5] },
+      "fixed": { "vg2": 250 }, "i_max_ma": 150 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "Same basing family as 6L6/KT88 (beam plates pin 1, internally common with cathode); RCA operating point",
+    "contributor": "solomon2773" }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 2, "id": "5ar4", "name": "5AR4 / GZ34", "aliases": ["GZ34", "CV1377"],
+  "base": "octal", "type": "rectifier",
+  "heater": { "i_nom_a": 1.9, "soak_s": 45, "wiring": { "5": { "h+": [2], "h-": [8] } } },
+  "sections": [
+    { "name": "P1", "pins": { "anode": 4, "cathode": 8 } },
+    { "name": "P2", "pins": { "anode": 6, "cathode": 8 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "staticPoint", "va": 15,
+      "nominal": { "ia_ma": 200 }, "good_pct": 60, "i_max_ma": 300 },
+    { "step": "sweep", "x": { "va": [0, 40, 3] }, "i_max_ma": 300 },
+    { "step": "balance", "max_dev_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "Standard octal FW-rectifier basing: heater 2/8, plates 4/6, pin 8 = cathode/B+ (indirectly heated, cathode tied to heater). Nominal derived from datasheet ~17 V drop at 250 mA - approximate, refine after hardware bring-up. No H-K test (k tied to h).",
+    "datasheet": "https://www.drtube.com/datasheets/5ar4-amperex1958.pdf",
+    "contributor": "solomon2773" }
+}

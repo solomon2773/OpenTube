@@ -6,6 +6,16 @@ export interface TubeSummary {
   type: string;
   draft: boolean;
   verified: boolean;
+  datasheet: string | null;
+  heater: { v: string[]; i_a: number; dh: boolean } | null;
+}
+
+// Fallback when a definition has no meta.datasheet yet: a search link.
+// Adding real PDF URLs to tube JSONs is a welcome micro-contribution.
+export function datasheetUrl(t: TubeSummary): { url: string; direct: boolean } {
+  if (t.datasheet) return { url: t.datasheet, direct: true };
+  const q = encodeURIComponent(`${t.name} tube datasheet pdf`);
+  return { url: `https://duckduckgo.com/?q=${q}`, direct: false };
 }
 
 export interface VerdictItem {

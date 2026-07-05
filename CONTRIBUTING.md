@@ -16,6 +16,7 @@ A tube is one JSON file. To add one:
 - New definitions start with `"verified": false`. The `verified` flag flips to `true` only in a review where a second person checks pinout and operating point against the linked datasheet. Devices warn before running unverified definitions — that warning is a feature, not friction.
 - Don't know the pinout yet? Submit a **draft**: set `"draft": true` and omit `sections`/`recipes`/`heater`. Drafts pass CI, show up in the UI as gaps to fill, and make perfect follow-up PRs. See `tubes/drafts/el509.json`.
 - Never guess a pinout. A wrong pin map on a power tube means a shorted supply or a destroyed tube — the confirm-gate exists because of exactly this.
+- **Micro-contributions welcome:** adding a `meta.datasheet` URL (a direct PDF link, e.g. on frank.pocnet.net) to an existing definition is a one-line PR that improves the web app's Database view. Datasheets are linked, never committed to the repo.
 
 ## Rung 2 — Web app (mock device, no hardware)
 

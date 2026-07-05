@@ -1,0 +1,26 @@
+{
+  "schema": 2, "id": "ef86", "name": "EF86", "aliases": ["6267", "EF806S", "CV4085"],
+  "base": "noval", "type": "pentode",
+  "heater": { "i_nom_a": 0.2, "soak_s": 45, "wiring": { "6.3": { "h+": [4], "h-": [5] } } },
+  "sections": [
+    { "name": "A",
+      "pins": { "anode": 6, "grid": 9, "grid2": 1, "grid3": 8, "cathode": 3 },
+      "rail_overrides": { "grid3": "cathode" } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 15 },
+    { "step": "gridLeakage", "max_ua": 0.5 },
+    { "step": "staticPoint", "va": 250, "vg": -2.2, "vg2": 140,
+      "nominal": { "ia_ma": 3.0, "gm_ma_v": 2.2 }, "good_pct": 65, "i_max_ma": 10 },
+    { "step": "gmDelta", "va": 250, "vg": -2.2, "vg2": 140, "delta_vg": 0.5 },
+    { "step": "sweep", "x": { "va": [0, 300, 20] }, "series": { "vg": [0, -4, -0.5] },
+      "fixed": { "vg2": 140 }, "i_max_ma": 10 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "9CQ basing: g1=9, g2=1, g3=8, k=3, a=6, internal shields on 2/7 (left unrouted), heater 4/5. Mullard point: 250 V / Vg2 140 / -2.2 V -> 3 mA, gm 2.2.",
+    "datasheet": "https://www.drtube.com/datasheets/ef86-sed1996.pdf",
+    "contributor": "solomon2773" }
+}

@@ -36,6 +36,10 @@ const server = createServer((req, res) => {
     return json(res, 200, [...tubes.values()].map((t) => ({
       id: t.id, name: t.name, aliases: t.aliases ?? [], base: t.base,
       type: t.type, draft: !!t.draft, verified: !!t.meta?.verified,
+      datasheet: t.meta?.datasheet ?? null,
+      heater: t.heater
+        ? { v: Object.keys(t.heater.wiring ?? {}), i_a: t.heater.i_nom_a, dh: !!t.heater.dh }
+        : null,
     })));
   }
   const m = url.pathname.match(/^\/api\/tubes\/([a-z0-9_-]+)$/);

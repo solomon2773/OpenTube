@@ -1,0 +1,20 @@
+{
+  "schema": 2, "id": "80", "name": "Type 80", "aliases": ["280", "380"],
+  "base": "ux4", "type": "rectifier",
+  "heater": { "i_nom_a": 2.0, "soak_s": 45, "dh": true, "wiring": { "5": { "h+": [1], "h-": [4] } } },
+  "sections": [
+    { "name": "P1", "pins": { "anode": 2 } },
+    { "name": "P2", "pins": { "anode": 3 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "staticPoint", "va": 30,
+      "nominal": { "ia_ma": 40 }, "good_pct": 60, "i_max_ma": 125 },
+    { "step": "sweep", "x": { "va": [0, 60, 4] }, "i_max_ma": 125 },
+    { "step": "balance", "max_dev_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "Standard UX4 FW-rectifier basing (filament 1/4, plates 2/3; 5Z3 shares this basing per cross-reference). Nominal approximate - refine after bring-up.",
+    "contributor": "solomon2773" }
+}

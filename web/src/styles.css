@@ -54,3 +54,14 @@ button.ghost { background: none; border: 1px solid var(--line); color: var(--dim
 .matching td.v-good { color: var(--good); } .matching td.v-weak { color: var(--weak); } .matching td.v-bad { color: var(--bad); }
 footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--weak); font-size: 12px; }
 code { background: #10141a; padding: 1px 5px; border-radius: 4px; }
+
+.dslink { font-size: 12px; color: var(--accent); text-decoration: none; margin-left: 4px; }
+.dslink:hover { text-decoration: underline; }
+.database .dbhead { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; flex-wrap: wrap; }
+.database input { flex: 1; min-width: 220px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+.database table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.database th, .database td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.database td.dim { color: var(--dim); }
+.database a { color: var(--accent); text-decoration: none; }
+.database a:hover { text-decoration: underline; }
+.badge.ok { color: var(--good); border-color: var(--good); }

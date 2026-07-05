@@ -3,8 +3,9 @@ import { getDevice, getTubes, type TubeSummary } from "./api";
 import { TubeList } from "./components/TubeList";
 import { RunPanel, type CompletedRun } from "./components/RunPanel";
 import { Matching } from "./components/Matching";
+import { Database } from "./components/Database";
 
-type Tab = "test" | "matching";
+type Tab = "test" | "matching" | "database";
 
 export function App() {
   const [tubes, setTubes] = useState<TubeSummary[]>([]);
@@ -31,6 +32,7 @@ export function App() {
           <button class={tab === "matching" ? "on" : ""} onClick={() => setTab("matching")}>
             Matching{runs.length ? ` (${runs.length})` : ""}
           </button>
+          <button class={tab === "database" ? "on" : ""} onClick={() => setTab("database")}>Database</button>
         </nav>
         <span class="device">{device}</span>
       </header>
@@ -55,6 +57,12 @@ export function App() {
       {tab === "matching" && (
         <main>
           <Matching runs={runs} />
+        </main>
+      )}
+
+      {tab === "database" && (
+        <main>
+          <Database tubes={tubes} />
         </main>
       )}
 

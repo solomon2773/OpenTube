@@ -1,0 +1,26 @@
+{
+  "schema": 2, "id": "kt88", "name": "KT88", "aliases": ["6550-compatible"],
+  "base": "octal", "type": "beam-tetrode",
+  "heater": { "i_nom_a": 1.6, "soak_s": 90, "wiring": { "6.3": { "h+": [2], "h-": [7] } } },
+  "sections": [
+    { "name": "A",
+      "pins": { "anode": 3, "grid": 5, "grid2": 4, "grid3": 1, "cathode": 8 },
+      "rail_overrides": { "grid3": "cathode" } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 30 },
+    { "step": "gridLeakage", "max_ua": 5 },
+    { "step": "staticPoint", "va": 250, "vg": -15, "vg2": 250,
+      "nominal": { "ia_ma": 140, "gm_ma_v": 11.5 }, "good_pct": 70, "i_max_ma": 350 },
+    { "step": "gmDelta", "va": 250, "vg": -15, "vg2": 250, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 400, 20] }, "series": { "vg": [0, -50, -5] },
+      "fixed": { "vg2": 250 }, "i_max_ma": 400 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false,
+    "source": "JJ/GEC datasheet: 250/250/-15 -> 140 mA, gm 11.5, mu(g1-g2) 8; 6L6-family basing",
+    "datasheet": "https://frank.pocnet.net/sheets/086/k/KT88.pdf",
+    "contributor": "solomon2773" }
+}

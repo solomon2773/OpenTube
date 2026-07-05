@@ -4,18 +4,66 @@
   "title": "OpenTube tube definition (schema v2)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "id", "name", "base", "type", "meta"],
-  "if": { "properties": { "draft": { "const": true } }, "required": ["draft"] },
-  "else": { "required": ["heater", "sections", "recipes"] },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "base",
+    "type",
+    "meta"
+  ],
+  "if": {
+    "properties": {
+      "draft": {
+        "const": true
+      }
+    },
+    "required": [
+      "draft"
+    ]
+  },
+  "else": {
+    "required": [
+      "heater",
+      "sections",
+      "recipes"
+    ]
+  },
   "properties": {
-    "schema": { "const": 2 },
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-    "name": { "type": "string", "minLength": 1 },
-    "aliases": { "type": "array", "items": { "type": "string" } },
-    "base": { "type": "string", "description": "Must exist in schema/bases.json" },
+    "schema": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "base": {
+      "type": "string",
+      "description": "Must exist in schema/bases.json"
+    },
     "type": {
-      "enum": ["triode", "dual-triode", "pentode", "tetrode", "beam-tetrode",
-               "rectifier", "dual-diode", "diode", "heptode", "other"]
+      "enum": [
+        "triode",
+        "dual-triode",
+        "pentode",
+        "tetrode",
+        "beam-tetrode",
+        "rectifier",
+        "dual-diode",
+        "diode",
+        "heptode",
+        "other"
+      ]
     },
     "draft": {
       "type": "boolean",
@@ -24,11 +72,27 @@
     "heater": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["i_nom_a", "soak_s", "wiring"],
+      "required": [
+        "i_nom_a",
+        "soak_s",
+        "wiring"
+      ],
       "properties": {
-        "i_nom_a": { "type": "number", "exclusiveMinimum": 0, "maximum": 7 },
-        "soak_s": { "type": "integer", "minimum": 5, "maximum": 900 },
-        "dh": { "type": "boolean", "description": "Directly heated: filament is the cathode." },
+        "i_nom_a": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 7,
+          "description": "Nominal heater current in amps at the highest listed wiring voltage (series wiring for dual-voltage heaters)."
+        },
+        "soak_s": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 900
+        },
+        "dh": {
+          "type": "boolean",
+          "description": "Directly heated: filament is the cathode."
+        },
         "wiring": {
           "type": "object",
           "minProperties": 1,
@@ -37,16 +101,27 @@
             "^[0-9]+(\\.[0-9]+)?$": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["h+", "h-"],
+              "required": [
+                "h+",
+                "h-"
+              ],
               "properties": {
-                "h+": { "$ref": "#/definitions/pinList" },
-                "h-": { "$ref": "#/definitions/pinList" },
+                "h+": {
+                  "$ref": "#/definitions/pinList"
+                },
+                "h-": {
+                  "$ref": "#/definitions/pinList"
+                },
                 "link": {
                   "type": "array",
                   "description": "Pin pairs to jumper via an isolated idle rail (e.g. series heaters). Requires firmware link-bus support.",
                   "items": {
-                    "type": "array", "minItems": 2, "maxItems": 2,
-                    "items": { "$ref": "#/definitions/pin" }
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "$ref": "#/definitions/pin"
+                    }
                   }
                 }
               }
@@ -61,19 +136,37 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "pins"],
+        "required": [
+          "name",
+          "pins"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
           "pins": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["anode"],
+            "required": [
+              "anode"
+            ],
             "properties": {
-              "anode": { "$ref": "#/definitions/pin" },
-              "grid": { "$ref": "#/definitions/pin" },
-              "grid2": { "$ref": "#/definitions/pin" },
-              "grid3": { "$ref": "#/definitions/pin" },
-              "cathode": { "$ref": "#/definitions/pin" }
+              "anode": {
+                "$ref": "#/definitions/pin"
+              },
+              "grid": {
+                "$ref": "#/definitions/pin"
+              },
+              "grid2": {
+                "$ref": "#/definitions/pin"
+              },
+              "grid3": {
+                "$ref": "#/definitions/pin"
+              },
+              "cathode": {
+                "$ref": "#/definitions/pin"
+              }
             }
           },
           "rail_overrides": {
@@ -81,7 +174,13 @@
             "additionalProperties": false,
             "description": "Override default electrode-to-rail routing (default: grid3 -> cathode rail).",
             "properties": {
-              "grid3": { "enum": ["cathode", "grid", "screen"] }
+              "grid3": {
+                "enum": [
+                  "cathode",
+                  "grid",
+                  "screen"
+                ]
+              }
             }
           }
         }
@@ -92,153 +191,353 @@
       "minItems": 1,
       "items": {
         "oneOf": [
-          { "$ref": "#/definitions/stepShorts" },
-          { "$ref": "#/definitions/stepHeaterSoak" },
-          { "$ref": "#/definitions/stepHkLeakage" },
-          { "$ref": "#/definitions/stepGridLeakage" },
-          { "$ref": "#/definitions/stepStaticPoint" },
-          { "$ref": "#/definitions/stepGmDelta" },
-          { "$ref": "#/definitions/stepSweep" },
-          { "$ref": "#/definitions/stepEmissionSag" },
-          { "$ref": "#/definitions/stepBalance" }
+          {
+            "$ref": "#/definitions/stepShorts"
+          },
+          {
+            "$ref": "#/definitions/stepHeaterSoak"
+          },
+          {
+            "$ref": "#/definitions/stepHkLeakage"
+          },
+          {
+            "$ref": "#/definitions/stepGridLeakage"
+          },
+          {
+            "$ref": "#/definitions/stepStaticPoint"
+          },
+          {
+            "$ref": "#/definitions/stepGmDelta"
+          },
+          {
+            "$ref": "#/definitions/stepSweep"
+          },
+          {
+            "$ref": "#/definitions/stepEmissionSag"
+          },
+          {
+            "$ref": "#/definitions/stepBalance"
+          }
         ]
       }
     },
     "meta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["verified"],
+      "required": [
+        "verified"
+      ],
       "properties": {
         "verified": {
           "type": "boolean",
           "description": "True only after pinout and test values are checked against a datasheet by a second party. Unverified tubes require explicit user confirmation before energizing."
         },
-        "source": { "type": "string" },
-        "notes": { "type": "string" },
-        "contributor": { "type": "string" }
+        "source": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "contributor": {
+          "type": "string"
+        },
+        "datasheet": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Direct link to a datasheet PDF or spec page for this tube. Surfaced in the web app's Database view."
+        }
       }
     }
   },
   "definitions": {
     "pin": {
       "oneOf": [
-        { "type": "integer", "minimum": 1, "maximum": 9 },
-        { "const": "TC", "description": "Top-cap flying lead (matrix column 10)" }
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        {
+          "const": "TC",
+          "description": "Top-cap flying lead (matrix column 10)"
+        }
       ]
     },
     "pinList": {
-      "type": "array", "minItems": 1,
-      "items": { "$ref": "#/definitions/pin" }
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/pin"
+      }
     },
-    "va": { "type": "number", "minimum": 0, "maximum": 400 },
-    "vg": { "type": "number", "minimum": -150, "maximum": 10 },
-    "vg2": { "type": "number", "minimum": 0, "maximum": 400 },
+    "va": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 400
+    },
+    "vg": {
+      "type": "number",
+      "minimum": -150,
+      "maximum": 10
+    },
+    "vg2": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 400
+    },
     "range": {
-      "type": "array", "minItems": 3, "maxItems": 3,
-      "items": { "type": "number" },
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      },
       "description": "[start, stop, step]"
     },
     "axis": {
-      "type": "object", "minProperties": 1, "maxProperties": 1,
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
       "additionalProperties": false,
       "properties": {
-        "va": { "$ref": "#/definitions/range" },
-        "vg": { "$ref": "#/definitions/range" },
-        "vg2": { "$ref": "#/definitions/range" }
+        "va": {
+          "$ref": "#/definitions/range"
+        },
+        "vg": {
+          "$ref": "#/definitions/range"
+        },
+        "vg2": {
+          "$ref": "#/definitions/range"
+        }
       }
     },
     "stepShorts": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step"],
-      "properties": { "step": { "const": "shorts" } }
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step"
+      ],
+      "properties": {
+        "step": {
+          "const": "shorts"
+        }
+      }
     },
     "stepHeaterSoak": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step"],
-      "properties": { "step": { "const": "heaterSoak" } }
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step"
+      ],
+      "properties": {
+        "step": {
+          "const": "heaterSoak"
+        }
+      }
     },
     "stepHkLeakage": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "v", "max_ua"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "v",
+        "max_ua"
+      ],
       "properties": {
-        "step": { "const": "hkLeakage" },
-        "v": { "type": "number", "minimum": 10, "maximum": 200 },
-        "max_ua": { "type": "number", "exclusiveMinimum": 0 }
+        "step": {
+          "const": "hkLeakage"
+        },
+        "v": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 200
+        },
+        "max_ua": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       }
     },
     "stepGridLeakage": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "max_ua"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "max_ua"
+      ],
       "properties": {
-        "step": { "const": "gridLeakage" },
-        "max_ua": { "type": "number", "exclusiveMinimum": 0 }
+        "step": {
+          "const": "gridLeakage"
+        },
+        "max_ua": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       }
     },
     "stepStaticPoint": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "va", "nominal", "good_pct"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "va",
+        "nominal",
+        "good_pct"
+      ],
       "properties": {
-        "step": { "const": "staticPoint" },
-        "va": { "$ref": "#/definitions/va" },
-        "vg": { "$ref": "#/definitions/vg" },
-        "vg2": { "$ref": "#/definitions/vg2" },
-        "i_max_ma": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "step": {
+          "const": "staticPoint"
+        },
+        "va": {
+          "$ref": "#/definitions/va"
+        },
+        "vg": {
+          "$ref": "#/definitions/vg"
+        },
+        "vg2": {
+          "$ref": "#/definitions/vg2"
+        },
+        "i_max_ma": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
         "nominal": {
-          "type": "object", "additionalProperties": false,
-          "required": ["ia_ma"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ia_ma"
+          ],
           "properties": {
-            "ia_ma": { "type": "number", "exclusiveMinimum": 0 },
-            "gm_ma_v": { "type": "number", "exclusiveMinimum": 0 },
-            "mu": { "type": "number", "exclusiveMinimum": 0 }
+            "ia_ma": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "gm_ma_v": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mu": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         },
-        "good_pct": { "type": "number", "minimum": 10, "maximum": 100 }
+        "good_pct": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100
+        }
       }
     },
     "stepGmDelta": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "va", "vg", "delta_vg"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "va",
+        "vg",
+        "delta_vg"
+      ],
       "properties": {
-        "step": { "const": "gmDelta" },
-        "va": { "$ref": "#/definitions/va" },
-        "vg": { "$ref": "#/definitions/vg" },
-        "vg2": { "$ref": "#/definitions/vg2" },
-        "delta_vg": { "type": "number", "minimum": 0.05, "maximum": 5 }
+        "step": {
+          "const": "gmDelta"
+        },
+        "va": {
+          "$ref": "#/definitions/va"
+        },
+        "vg": {
+          "$ref": "#/definitions/vg"
+        },
+        "vg2": {
+          "$ref": "#/definitions/vg2"
+        },
+        "delta_vg": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        }
       }
     },
     "stepSweep": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "x"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "x"
+      ],
       "properties": {
-        "step": { "const": "sweep" },
-        "x": { "$ref": "#/definitions/axis" },
-        "series": { "$ref": "#/definitions/axis" },
+        "step": {
+          "const": "sweep"
+        },
+        "x": {
+          "$ref": "#/definitions/axis"
+        },
+        "series": {
+          "$ref": "#/definitions/axis"
+        },
         "fixed": {
-          "type": "object", "additionalProperties": false,
+          "type": "object",
+          "additionalProperties": false,
           "properties": {
-            "va": { "$ref": "#/definitions/va" },
-            "vg": { "$ref": "#/definitions/vg" },
-            "vg2": { "$ref": "#/definitions/vg2" }
+            "va": {
+              "$ref": "#/definitions/va"
+            },
+            "vg": {
+              "$ref": "#/definitions/vg"
+            },
+            "vg2": {
+              "$ref": "#/definitions/vg2"
+            }
           }
         },
-        "i_max_ma": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 }
+        "i_max_ma": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
       }
     },
     "stepEmissionSag": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "drop_pct", "max_ia_drop_pct"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "drop_pct",
+        "max_ia_drop_pct"
+      ],
       "properties": {
-        "step": { "const": "emissionSag" },
-        "drop_pct": { "type": "number", "minimum": 5, "maximum": 20 },
-        "max_ia_drop_pct": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+        "step": {
+          "const": "emissionSag"
+        },
+        "drop_pct": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 20
+        },
+        "max_ia_drop_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
       }
     },
     "stepBalance": {
-      "type": "object", "additionalProperties": false,
-      "required": ["step", "max_dev_pct"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "max_dev_pct"
+      ],
       "properties": {
-        "step": { "const": "balance" },
-        "max_dev_pct": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+        "step": {
+          "const": "balance"
+        },
+        "max_dev_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
       }
     }
   }

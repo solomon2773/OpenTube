@@ -1,0 +1,22 @@
+{
+  "schema": 2, "id": "5751", "name": "5751", "aliases": ["5751WA"],
+  "base": "noval", "type": "dual-triode",
+  "heater": { "i_nom_a": 0.175, "soak_s": 45,
+    "wiring": { "12.6": { "h+": [4], "h-": [5] }, "6.3": { "h+": [4, 5], "h-": [9] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 1, "grid": 2, "cathode": 3 } },
+    { "name": "B", "pins": { "anode": 6, "grid": 7, "cathode": 8 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 20 },
+    { "step": "gridLeakage", "max_ua": 1 },
+    { "step": "staticPoint", "va": 250, "vg": -3,
+      "nominal": { "ia_ma": 1.0, "gm_ma_v": 1.2, "mu": 70 }, "good_pct": 70, "i_max_ma": 15 },
+    { "step": "gmDelta", "va": 250, "vg": -3, "delta_vg": 0.5 },
+    { "step": "sweep", "x": { "va": [0, 300, 20] }, "series": { "vg": [0, -6, -0.5] }, "i_max_ma": 15 },
+    { "step": "balance", "max_dev_pct": 15 }
+  ],
+  "meta": { "verified": false, "source": "9A basing (12AX7 family); GE 5-star datasheet point", "contributor": "solomon2773" }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 2, "id": "6dj8", "name": "6DJ8 / ECC88", "aliases": ["ECC88", "E88CC", "6922", "6N23P"],
+  "base": "noval", "type": "dual-triode",
+  "heater": { "i_nom_a": 0.365, "soak_s": 45, "wiring": { "6.3": { "h+": [4], "h-": [5] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 1, "grid": 2, "cathode": 3 } },
+    { "name": "B", "pins": { "anode": 6, "grid": 7, "cathode": 8 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 20 },
+    { "step": "gridLeakage", "max_ua": 1 },
+    { "step": "staticPoint", "va": 90, "vg": -1.3,
+      "nominal": { "ia_ma": 15, "gm_ma_v": 12.5, "mu": 33 }, "good_pct": 70, "i_max_ma": 30 },
+    { "step": "gmDelta", "va": 90, "vg": -1.3, "delta_vg": 0.3 },
+    { "step": "sweep", "x": { "va": [0, 120, 8] }, "series": { "vg": [0, -4, -0.5] }, "i_max_ma": 30 },
+    { "step": "balance", "max_dev_pct": 15 }
+  ],
+  "meta": { "verified": false,
+    "source": "9AJ basing: a-g-k = 1-2-3 / 6-7-8, heater 4/5 (6.3 V only), pin 9 = internal shield (left unrouted). Philips point: 90 V / -1.3 V / 15 mA / gm 12.5 / mu 33. Va max 130 V - do not exceed sweep range.",
+    "datasheet": "https://www.tubezone.net/pdf/6dj8.pdf",
+    "contributor": "solomon2773" }
+}

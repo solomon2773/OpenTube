@@ -1,0 +1,8 @@
+{
+  "schema": 2, "id": "6aq5", "name": "6AQ5", "aliases": ["EL90", "6005", "6AQ5W"],
+  "base": "b7g", "type": "beam-tetrode",
+  "draft": true,
+  "meta": { "verified": false,
+    "notes": "DRAFT - good first issue: fill 7BZ pinout from datasheet. Beam power tube, ~6V6 characteristics at 250 V (Va max 250). Heater 6.3 V / 0.45 A. Typical: 250/250/-12.5 -> 45 mA, gm 4.1.",
+    "contributor": "solomon2773" }
+}

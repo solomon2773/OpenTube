@@ -15,7 +15,7 @@ Select a tube in the web app, plug it into the matching socket, press the physic
 | Component | State |
 |---|---|
 | Tube schema v2 + base registry | ✅ Done (`schema/`) |
-| Seed tube database | ✅ 11 tubes + 1 draft, all CI-validated (`tubes/`) |
+| Tube database | ✅ 29 tubes + 5 drafts, all CI-validated, datasheet-linked (`tubes/`) |
 | Validator | ✅ Working (`node tools/validate.mjs`) |
 | Mock device (REST + WS protocol) | ✅ Working, end-to-end tested (`mock/`) |
 | Web app (Preact + uPlot) | ✅ Builds, typechecks, runs against mock (`web/`) |
@@ -31,7 +31,7 @@ cd mock && npm install && node server.mjs
 
 # terminal 2 - the web app
 cd web && npm install && npm run dev
-# open http://localhost:5173, pick a tube, Run test
+# open http://localhost:5173 — pick a tube and Run test, or browse the Database tab (specs + datasheet PDFs)
 ```
 
 The mock speaks the exact protocol the firmware will (see [docs/api.md](docs/api.md)) and synthesizes plausible curves from each tube's own nominal operating point — so UI work, tube definitions, and protocol changes all happen without touching high voltage.

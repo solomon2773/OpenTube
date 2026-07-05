@@ -1,0 +1,8 @@
+{
+  "schema": 2, "id": "6be6", "name": "6BE6", "aliases": ["EK90", "5750"],
+  "base": "b7g", "type": "heptode",
+  "draft": true,
+  "meta": { "verified": false,
+    "notes": "DRAFT - pentagrid converter (7CH basing TBD). Also needs a grid-strapping recipe decision: g1 (osc grid) -> grid rail, g2+g4 -> screen rail, g3 (signal grid) -> grid rail alternative test, g5 -> cathode. First heptode in the DB will define the pattern.",
+    "contributor": "solomon2773" }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { openWs, type TubeSummary, type VerdictItem, type WsMsg } from "../api";
+import { datasheetUrl, openWs, type TubeSummary, type VerdictItem, type WsMsg } from "../api";
 import { CurveChart, type CurveData } from "./CurveChart";
 
 export interface CompletedRun {
@@ -109,6 +109,9 @@ export function RunPanel(props: { tube: TubeSummary; onComplete: (run: Completed
         <span class="badge">{props.tube.base}</span>
         <span class="badge">{props.tube.type}</span>
         {!props.tube.verified && <span class="badge unv">unverified</span>}
+        <a class="dslink" href={datasheetUrl(props.tube).url} target="_blank" rel="noopener noreferrer">
+          {datasheetUrl(props.tube).direct ? "datasheet ↗" : "find datasheet ↗"}
+        </a>
         <span class="spacer" />
         <span class="status">{status}</span>
         <button disabled={running} onClick={() => start(false)}>
