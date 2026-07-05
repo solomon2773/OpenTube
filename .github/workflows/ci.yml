@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tube-db:
+    name: Validate tube definitions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: tools/package-lock.json }
+      - run: npm ci --prefix tools
+      - run: node tools/validate.mjs
+
+  web:
+    name: Web app typecheck + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci --prefix web
+      - run: npm run typecheck --prefix web
+      - run: npm run build --prefix web
+
+  firmware-core:
+    name: Firmware host tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C firmware/host_tests
+
+  # TODO(phase3): enable once the IDF shell first compiles.
+  # firmware-idf:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: espressif/esp-idf-ci-action@v1
+  #       with: { esp_idf_version: v5.3, target: esp32s3, path: firmware }

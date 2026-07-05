@@ -1,0 +1,32 @@
+name: Add a tube definition
+description: Request or contribute a new tube in the community database
+title: "Add tube: "
+labels: ["tube-db", "good first issue"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tube name
+      placeholder: 6V6GT
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Datasheet link
+      description: A scan or PDF the pinout and operating point can be verified against
+    validations:
+      required: true
+  - type: dropdown
+    id: base
+    attributes:
+      label: Base
+      options: [b7g, noval, octal, ux4, magnoval, l7, other/adapter]
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to open the PR myself (see CONTRIBUTING.md - it's one JSON file)

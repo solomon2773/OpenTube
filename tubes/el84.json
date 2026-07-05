@@ -1,0 +1,21 @@
+{
+  "schema": 2, "id": "el84", "name": "EL84", "aliases": ["6BQ5"],
+  "base": "noval", "type": "pentode",
+  "heater": { "i_nom_a": 0.76, "soak_s": 60, "wiring": { "6.3": { "h+": [4], "h-": [5] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 7, "grid": 2, "grid2": 9, "cathode": 3 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 30 },
+    { "step": "gridLeakage", "max_ua": 3 },
+    { "step": "staticPoint", "va": 250, "vg": -7.3, "vg2": 250,
+      "nominal": { "ia_ma": 48, "gm_ma_v": 11.3 }, "good_pct": 70, "i_max_ma": 120 },
+    { "step": "gmDelta", "va": 250, "vg": -7.3, "vg2": 250, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 300, 15] }, "series": { "vg": [0, -16, -2] },
+      "fixed": { "vg2": 250 }, "i_max_ma": 150 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false, "source": "Philips datasheet (g3 internally tied to cathode); verify before first hardware run", "contributor": "solomon2773" }
+}

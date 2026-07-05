@@ -1,0 +1,23 @@
+{
+  "schema": 2, "id": "el34", "name": "EL34", "aliases": ["6CA7"],
+  "base": "octal", "type": "pentode",
+  "heater": { "i_nom_a": 1.5, "soak_s": 60, "wiring": { "6.3": { "h+": [2], "h-": [7] } } },
+  "sections": [
+    { "name": "A",
+      "pins": { "anode": 3, "grid": 5, "grid2": 4, "grid3": 1, "cathode": 8 },
+      "rail_overrides": { "grid3": "cathode" } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 30 },
+    { "step": "gridLeakage", "max_ua": 5 },
+    { "step": "staticPoint", "va": 250, "vg": -13.5, "vg2": 250,
+      "nominal": { "ia_ma": 100, "gm_ma_v": 11 }, "good_pct": 70, "i_max_ma": 250 },
+    { "step": "gmDelta", "va": 250, "vg": -13.5, "vg2": 250, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 400, 20] }, "series": { "vg": [0, -40, -4] },
+      "fixed": { "vg2": 250 }, "i_max_ma": 300 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false, "source": "Philips/Mullard datasheet; verify before first hardware run", "contributor": "solomon2773" }
+}

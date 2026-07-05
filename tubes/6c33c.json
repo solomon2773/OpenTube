@@ -1,0 +1,27 @@
+{
+  "schema": 2, "id": "6c33c", "name": "6C33C-B", "aliases": ["6S33S-V"],
+  "base": "l7", "type": "triode",
+  "heater": { "i_nom_a": 6.6, "soak_s": 300,
+    "wiring": {
+      "6.3": { "h+": [1, 6], "h-": [2, 7] },
+      "12.6": { "h+": [1], "h-": [7], "link": [[2, 6]] }
+    } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 4, "grid": 5, "cathode": 3 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 150 },
+    { "step": "gridLeakage", "max_ua": 15 },
+    { "step": "staticPoint", "va": 120, "vg": -19,
+      "nominal": { "ia_ma": 550, "gm_ma_v": 40, "mu": 2.7 }, "good_pct": 70, "i_max_ma": 900 },
+    { "step": "gmDelta", "va": 120, "vg": -19, "delta_vg": 2 },
+    { "step": "sweep", "x": { "va": [0, 250, 10] }, "series": { "vg": [-10, -100, -10] }, "i_max_ma": 900 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 25 }
+  ],
+  "meta": { "verified": false,
+    "source": "Boele extended datasheet rev 1.1 (jogis-roehrenbude.de): pins 1/2 fil A, 3 K, 4 P, 5 G, 6/7 fil B; typ 120 V / 550 mA (35R autobias => Vg ~ -19 fixed); gm 40+/-10; EOL: Ia<=340 mA, Ig_rev>=15 uA; datasheet warm-up >=600 s to steady state (soak_s 300 = 90%-emission compromise, raise for matching)",
+    "notes": "12.6 V series wiring needs link-bus firmware support; use 6.3 V parallel in v1. Datasheet Va max 250 V above 30 W dissipation.",
+    "contributor": "solomon2773" }
+}

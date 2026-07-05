@@ -1,0 +1,8 @@
+{
+  "schema": 2, "id": "el509", "name": "EL509 / EL519", "aliases": ["6KG6"],
+  "base": "magnoval", "type": "beam-tetrode",
+  "draft": true,
+  "meta": { "verified": false,
+    "notes": "DRAFT - good first issue: fill pinout, heater current, and test recipe from datasheet. Classic EL509/EL519 has the anode on the top cap (use pin value \"TC\"); EL509S/II moved it to the base - separate entries needed. PL509/PL519 (40 V heater) are out of the heater envelope.",
+    "contributor": "solomon2773" }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 2, "id": "6l6gc", "name": "6L6GC", "aliases": ["5881", "KT66-compatible"],
+  "base": "octal", "type": "beam-tetrode",
+  "heater": { "i_nom_a": 0.9, "soak_s": 60, "wiring": { "6.3": { "h+": [2], "h-": [7] } } },
+  "sections": [
+    { "name": "A", "pins": { "anode": 3, "grid": 5, "grid2": 4, "cathode": 8 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 30 },
+    { "step": "gridLeakage", "max_ua": 5 },
+    { "step": "staticPoint", "va": 250, "vg": -14, "vg2": 250,
+      "nominal": { "ia_ma": 72, "gm_ma_v": 6.0 }, "good_pct": 70, "i_max_ma": 200 },
+    { "step": "gmDelta", "va": 250, "vg": -14, "vg2": 250, "delta_vg": 1 },
+    { "step": "sweep", "x": { "va": [0, 400, 20] }, "series": { "vg": [0, -40, -4] },
+      "fixed": { "vg2": 250 }, "i_max_ma": 250 },
+    { "step": "emissionSag", "drop_pct": 10, "max_ia_drop_pct": 20 }
+  ],
+  "meta": { "verified": false, "source": "RCA datasheet (beam plates internally tied to cathode); verify before first hardware run", "contributor": "solomon2773" }
+}

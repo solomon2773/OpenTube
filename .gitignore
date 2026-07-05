@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.log
+.DS_Store
+firmware/host_tests/test_core

@@ -1,0 +1,19 @@
+{
+  "schema": 2, "id": "6x4", "name": "6X4", "aliases": ["EZ90"],
+  "base": "b7g", "type": "rectifier",
+  "heater": { "i_nom_a": 0.6, "soak_s": 45, "wiring": { "6.3": { "h+": [3], "h-": [4] } } },
+  "sections": [
+    { "name": "P1", "pins": { "anode": 1, "cathode": 7 } },
+    { "name": "P2", "pins": { "anode": 6, "cathode": 7 } }
+  ],
+  "recipes": [
+    { "step": "shorts" },
+    { "step": "heaterSoak" },
+    { "step": "hkLeakage", "v": 100, "max_ua": 100 },
+    { "step": "staticPoint", "va": 30,
+      "nominal": { "ia_ma": 55 }, "good_pct": 60, "i_max_ma": 100 },
+    { "step": "sweep", "x": { "va": [0, 60, 4] }, "i_max_ma": 100 },
+    { "step": "balance", "max_dev_pct": 20 }
+  ],
+  "meta": { "verified": false, "source": "Plate pins 1/6, cathode 7, heater 3/4 from memory; nominal Ia at 30 V is approximate - VERIFY against datasheet", "contributor": "solomon2773" }
+}

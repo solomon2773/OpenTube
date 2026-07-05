@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "bases": [
+    { "id": "b7g",      "name": "Miniature 7-pin (B7G)",        "pins": 7 },
+    { "id": "noval",    "name": "Noval 9-pin (B9A)",            "pins": 9 },
+    { "id": "octal",    "name": "Octal 8-pin (IO)",             "pins": 8 },
+    { "id": "ux4",      "name": "UX4 4-pin",                    "pins": 4 },
+    { "id": "magnoval", "name": "Magnoval 9-pin (B9D)",         "pins": 9 },
+    { "id": "l7",       "name": "Large 7-pin Septar (6C33C)",   "pins": 7 }
+  ],
+  "topcap": true,
+  "expansion_header": {
+    "present": true,
+    "notes": "Keyed 10-way header exposing matrix columns 1-9 + TC for community socket adapter boards (loctal, rimlock, UX5/UX6, nuvistor...). Compactron (12-pin) requires 3 additional matrix columns: hardware rev v2."
+  },
+  "matrix": {
+    "rails": ["anode", "screen", "grid", "cathode", "h+", "h-"],
+    "columns": 10,
+    "column_map": { "1-9": "socket pins (all sockets paralleled)", "10": "top cap" },
+    "cold_switching_only": true
+  },
+  "envelope": {
+    "anode_v_max": 400, "anode_i_pulse_max_ma": 1000,
+    "screen_v_max": 400, "screen_i_pulse_max_ma": 300,
+    "grid_v": [-150, 10], "grid_i_limit_ma": 2,
+    "heater_v": [1.2, 13], "heater_i_max_a": 7,
+    "pulse_width_ms": 1, "notes": "PL-series 25/40 V series-string heaters are out of envelope."
+  }
+}
